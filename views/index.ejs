@@ -1,10 +1,25 @@
 <!DOCTYPE html>
 <html lang="vi">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="utf-8">
     <title><%= title %></title>
   </head>
   <body>
     <h1><%= title %></h1>
+    <ul>
+      <% messages.forEach((message) => { %>
+        <li>
+          <strong><%= message.user %></strong>
+          <span>
+            <%= message.added.toLocaleString("vi-VN", {
+            dateStyle: "medium",
+            timeStyle: "short",
+            timeZone: "Asia/Ho_Chi_Minh",
+            }) %>
+          </span>
+          <p><%= message.text %></p>
+        </li>
+      <% }) %>
+    </ul>
   </body>
 </html>
