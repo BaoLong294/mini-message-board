@@ -19,6 +19,7 @@
             }) %>
           </span>
           <p><%= message.text %></p>
+          <a href="/messages/<%= message.id %>">Mở tin nhắn #<%= message.id %> của <%= message.user %></a>
         </li>
       <% }) %>
     </ul>

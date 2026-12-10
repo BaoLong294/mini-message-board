@@ -1,4 +1,5 @@
 import * as db from "../db.js";
+import CustomNotFoundError from "../errors/CustomNotFoundError.js";
 
 export async function getAllMessages(req, res) {
   const messages = await db.getAllMessages();
@@ -15,4 +16,15 @@ export async function createMessage(req, res) {
   await db.addMessage({ user: messageUser, text: messageText });
 
   res.redirect("/");
+}
+
+export async function getMessageById(req, res) {
+  const { messageId } = req.params;
+  const message = await db.getMessageById(Number(messageId));
+
+  if (!message) {
+    throw new CustomNotFoundError("Message not found");
+  }
+
+  res.render("message", { title: "Tin nhắn", message });
 }

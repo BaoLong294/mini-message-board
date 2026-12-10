@@ -30,3 +30,7 @@ export async function addMessage({ user, text }) {
 
   messages.push({ id: newId, text, user, added });
 }
+
+export async function getMessageById(messageId) {
+  return messages.find((message) => message.id === messageId);
+}
