@@ -1,27 +1,19 @@
-<!DOCTYPE html>
-<html lang="vi">
-  <head>
-    <meta charset="utf-8" />
-    <title><%= title %></title>
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <form method="POST" action="/new">
-      <div>
-        <label for="messageUser">Tên</label>
-        <input id="messageUser" name="messageUser" type="text" required />
-      </div>
-      <div>
-        <label for="messageText">Tin nhắn</label>
-        <textarea
-          id="messageText"
-          name="messageText"
-          rows="4"
-          cols="40"
-          required
-        ></textarea>
-      </div>
-      <button type="submit">Gửi đi</button>
-    </form>
-  </body>
-</html>
+<%- include("partials/header") %>
+<form method="POST" action="/new">
+  <div>
+    <label for="messageUser">Tên</label>
+    <input id="messageUser" name="messageUser" type="text" required />
+  </div>
+  <div>
+    <label for="messageText">Tin nhắn</label>
+    <textarea
+      id="messageText"
+      name="messageText"
+      rows="4"
+      cols="40"
+      required
+    ></textarea>
+  </div>
+  <button type="submit">Gửi đi</button>
+</form>
+<%- include("partials/footer") %>

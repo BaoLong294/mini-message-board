@@ -1,27 +1,18 @@
-<!DOCTYPE html>
-<html lang="vi">
-  <head>
-    <meta charset="utf-8">
-    <title><%= title %></title>
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <a href="/new">Viết tin nhắn mới</a>
-    <ul>
-      <% messages.forEach((message) => { %>
-        <li>
-          <strong><%= message.user %></strong>
-          <span>
-            <%= message.added.toLocaleString("vi-VN", {
-            dateStyle: "medium",
-            timeStyle: "short",
-            timeZone: "Asia/Ho_Chi_Minh",
-            }) %>
-          </span>
-          <p><%= message.text %></p>
-          <a href="/messages/<%= message.id %>">Mở tin nhắn #<%= message.id %> của <%= message.user %></a>
-        </li>
-      <% }) %>
-    </ul>
-  </body>
-</html>
+<%- include("partials/header") %>
+<ul>
+  <% messages.forEach((message) => { %>
+    <li>
+      <strong><%= message.user %></strong>
+      <span>
+        <%= message.added.toLocaleString("vi-VN", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "Asia/Ho_Chi_Minh",
+        }) %>
+      </span>
+      <p><%= message.text %></p>
+      <a href="/messages/<%= message.id %>">Mở tin nhắn #<%= message.id %> của <%= message.user %></a>
+    </li>
+  <% }) %>
+</ul>
+<%- include("partials/footer") %>

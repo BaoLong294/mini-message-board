@@ -1,0 +1,115 @@
+/* ===== BASE ===== */
+/* Tính width/padding gồm cả viền, để ô nhập 100% không bị tràn ra ngoài */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui, sans-serif; /* font hệ thống: đọc tốt, có sẵn chữ tiếng Việt */
+  line-height: 1.5;
+  color: #1b1b1b;
+  background-color: #ffffff;
+}
+
+/* ===== LAYOUT ===== */
+/* Giới hạn chiều rộng nội dung để dòng chữ không quá dài trên màn hình lớn, căn giữa */
+header,
+main,
+footer {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* ===== LINK ===== */
+a {
+  color: #0060df;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #0060df;
+  outline-offset: 2px;
+}
+
+/* ===== MESSAGE LIST ===== */
+main ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Mỗi tin nhắn là một khối có viền, cách nhau bằng margin */
+main li {
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+/* Ngày giờ nhỏ và xám hơn để không tranh chú ý với tên và nội dung */
+main li span {
+  margin-left: 8px;
+  font-size: 0.875rem;
+  color: #6a6a6a;
+}
+
+main li p {
+  margin: 8px 0;
+}
+
+/* ===== FORM ===== */
+/* Mỗi cặp label + ô là một cột, label nằm trên ô */
+form div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 8px;
+  font: inherit; /* ô nhập mặc định dùng font riêng nhỏ hơn, cho dùng chung font của trang */
+  border: 1px solid #6a6a6a;
+  border-radius: 4px;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid #0060df;
+  outline-offset: 1px;
+}
+
+button {
+  padding: 8px 20px;
+  font: inherit;
+  color: #ffffff;
+  background-color: #1b1b1b;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  font-size: 0.875rem;
+  color: #6a6a6a;
+  border-top: 1px solid #e0e0e0;
+}
