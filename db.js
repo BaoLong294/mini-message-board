@@ -22,3 +22,11 @@ const messages = [
 export async function getAllMessages() {
   return messages;
 }
+
+export async function addMessage({ user, text }) {
+  const maxId = messages.reduce((max, message) => Math.max(max, message.id), 0);
+  const newId = maxId + 1;
+  const added = new Date();
+
+  messages.push({ id: newId, text, user, added });
+}

@@ -8,3 +8,11 @@ export async function getAllMessages(req, res) {
 export function getNewMessageForm(req, res) {
   res.render("form", { title: "Message Form" });
 }
+
+export async function createMessage(req, res) {
+  const { messageUser, messageText } = req.body;
+
+  await db.addMessage({ user: messageUser, text: messageText });
+
+  res.redirect("/");
+}
