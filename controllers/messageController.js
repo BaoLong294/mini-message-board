@@ -4,3 +4,7 @@ export async function getAllMessages(req, res) {
   const messages = await db.getAllMessages();
   res.render("index", { title: "Mini MessageBoard", messages });
 }
+
+export function getNewMessageForm(req, res) {
+  res.render("form", { title: "Message Form" });
+}
